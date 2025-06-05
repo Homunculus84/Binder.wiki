@@ -90,7 +90,7 @@ A binary search is not limited to finding exact matches. For example, we can lev
 var _prefix = "to";
 
 // Search for words starting with "to"
-var _result = word_binder.search(_other_word, false, method({_prefix}, function(_word) {
+var _result = word_binder.search(_prefix, false, method({_prefix}, function(_word) {
     return string_copy(_word, 1, string_length(_prefix));
 }));
 ```
