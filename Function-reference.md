@@ -55,7 +55,7 @@ word_binder = new Binder(dictionary, function(_entry) { return _entry.word; });
 word_binder.build_index();
 ```
 
-### from_json
+### .from_json
 **(json_string)**
 
 Loads the binder index from a pre-built index stored as JSON string (using to_json()).
@@ -76,7 +76,7 @@ word_binder = new Binder(dictionary, function(_entry) { return _entry.word; });
 word_binder.from_json(json);
 ```
 
-### get_ref
+### .get_ref
 **(pos)**
 
 Returns the reference (array position) to the source data at position _pos_ of the index.
@@ -96,7 +96,7 @@ var _i = word_binder.get_ref(0);
 var _first_entry = dictionary[_i];
 ```
 
-### get_val
+### .get_val
 **(pos)**
 
 Gets the reference at position _pos_ in the binder index, and returns its value from the source data, as mapped by the binder map_fn function. In short, gets the corresponding value, and returns the result of map_fn(value).
@@ -115,7 +115,7 @@ Gets the reference at position _pos_ in the binder index, and returns its value 
 var _word = word_binder.get_val(0);
 ```
 
-### get_val_raw
+### .get_val_raw
 **(pos)**
 
 Gets the reference at position _pos_ in the binder index, and returns its raw (unmodified by map_fn) value from the source data.
@@ -134,7 +134,7 @@ Gets the reference at position _pos_ in the binder index, and returns its raw (u
 var _entry = word_binder.get_val_raw(0);
 ```
 
-### load
+### .load
 **(filename)**
 
 Synchronously load a binder index (as stored by save()) from the specified file. Returns whether the loading was successful.
