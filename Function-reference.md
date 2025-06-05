@@ -150,7 +150,7 @@ Please consider that on console platforms synchronous saving and loading should 
 **Example:**
 
 ```gml
-// Tries to load a bindex index from file
+// Tries to load a binder index from file
 word_binder = new Binder(dictionary, function(_entry) { return _entry.word; });
 var _success = word_binder.load("words_binder.json");
 
