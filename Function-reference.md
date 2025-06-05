@@ -60,6 +60,40 @@ word_binder = new Binder(dictionary, function(_entry) { return _entry.word; });
 word_binder.build_index();
 ```
 
+### .find
+**(value, [map_value], [eval_fn])**
+
+Performs a binary search for a **single value** on a Binder, returning the value if found, or undefined otherwise.
+
+This function works exactly like [.search()](https://github.com/Homunculus84/Binder/wiki/Function-reference#search), but returns the first matching result directly instead of a BinderResult. Please refer to that function for details.
+
+| Argument | Type | Description |
+|----------|------|-------------|
+| value | Any | The value to search for |
+| [map_value] | Boolean | Wheter to transform the value based on the map_fn of the Binder (true) or not (false). **Default:** false |
+| [eval_fn] | Function | Transformation function to apply to the entries |
+
+**Returns:** Any
+
+**Example:**
+
+```gml
+fruits = ["Mango", "Apple", "Papaya", "Pear", "Kiwi", "Orange", "Banana", "Peach"];
+
+// Creates a Binder for fruits sorted by lower case name, and builds the index
+fruits_alpha = new Binder(fruits, function(_fruit) { return string_lower(_fruit); }, true);
+
+// Look for "apple"
+var _result = fruits_alpha.find("apple");
+
+if(is_undefined(_result)) {
+    show_debug_message("Not found!");
+} 
+else {
+    show_debug_message($"{_result} found!");
+}
+```
+
 ### .from_json
 **(json_string)**
 
@@ -163,7 +197,7 @@ word_binder.save("words_binder.json");
 ### .search
 **(value, [map_value], [eval_fn])**
 
-Performs a search on a Binder, returning a BinderResult instance with the entries that match the provided _value_.
+Performs a search for **multiple values** on a Binder, returning a BinderResult instance with the entries that match the provided _value_.
 
 By default, the _value_ is passed as-is to the search function, meaning that if your Binder has been indexed (in the case of a words array for example) by string_length, you should pass a number representing the string length you are searching for.
 
