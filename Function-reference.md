@@ -4,10 +4,11 @@
 
 Creates a new binder for the provided array.
 
-Argument | Type | Description
-data | Array | The array containing the source data
-map_fn | Function | Callback function that takes an item from your array and returns the value to index / sort by
-[build] | Boolean | Whether to build the sorted index at creation (true) or not (false). **Default:** false
+| Argument | Type | Description |
+|----------|------|-------------|
+| data | Array | The array containing the source data |
+| map_fn | Function | Callback function that takes an item from your array and returns the value to index / sort by |
+| [build] | Boolean | Whether to build the sorted index at creation (true) or not (false). **Default:** false |
 
 **Returns**: Binder
 
