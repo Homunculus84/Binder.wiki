@@ -71,7 +71,7 @@ This means we can now easily perform a search like "find all the words that have
 
 ```gml
 var _other_word = "rat";
-var _result = word_length_binder.search(_other_word, true);
+var _result = word_length_binder.search(_other_word, true); // <- Note the second argument
 ```
 The above produces the same result as
 ```gml
@@ -117,6 +117,9 @@ else {
     show_debug_message("No words found!");
 }
 ```
+
+> **Hint:** Binder also provides some helper functions to merge the results of different searches on the same binder: _binder_results_intersect()_ and _binder_results_union()_
+
 ## Saving / Loading Binders
 
 Generating Binder indexes is an expensive operation. It may not be problematic with medium / small datasets, but it adds up really quickly on larger ones.
