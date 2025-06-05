@@ -17,7 +17,9 @@ For point 3, **Binder** uses the latter approach (sorted copy), but optimizes it
 In Game Maker, this kind of algorithm applies to a lot of use cases, like word games with large list of words that need to be retrieved in different ways (prefixes, suffixes, anagrams, length, ...), or data-driven games like dealing with a lot of stats.
 
 ## Documentation
+
 [Quick start guide](https://github.com/Homunculus84/Binder/wiki/Quick-start-guide)
+
 [Function reference](https://github.com/Homunculus84/Binder/wiki/Function-reference)
 
 ## Support
