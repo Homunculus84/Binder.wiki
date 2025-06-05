@@ -48,13 +48,17 @@ word_length_binder.build_index();
 
 ## Searching
 
-To perform a binary search on a Binder, you should call it _search_ method.
+To perform a binary search on a Binder, you can either use the _find()_ or _search()_  methods.
+The former looks for (and returns) a single value, while the latter looks for multiple values, and returns a BinderResult.
 
 **Basic lookups**
 
 ```gml
 // Look for the word "apple"
-var _result = word_binder.search("apple");
+var _result = word_binder.find("apple");
+if(!is_undefined(_result)) {
+    show_debug_message($"Found: {_result}");
+}
 ```
 
 ```gml
