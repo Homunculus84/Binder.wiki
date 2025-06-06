@@ -18,7 +18,7 @@ Find the binder_config script in the Binder folder.
 
 You can think of a Binder as _transformed & sorted_ version of your source data array, with the goal to perform binary searches on it (but no worries, Binder will not straight up duplicate nor alter your original data in any way). You can keep as many Binders as you want for the same data.
 
-We'll use as an example a dictionary of words (imagine a word game), where each word has is worth some points.
+We'll use as an example a dictionary of words (imagine a word game), where each word is worth some points.
 
 We set 2 goals:
 
