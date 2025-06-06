@@ -20,7 +20,7 @@ In Game Making, this kind of algorithm is especially useful in scenarios like wo
 
 [Quick start guide](https://github.com/Homunculus84/Binder/wiki/Quick-start-guide)
 
-[Function reference](https://github.com/Homunculus84/Binder/wiki/Function-reference)
+[Function reference](https://github.com/Homunculus84/Binder/wiki/Reference)
 
 ## Support
 
