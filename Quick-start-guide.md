@@ -69,13 +69,13 @@ var _result = word_length_binder.search(5);
 **Mapping the lookup value**
 
 Sometimes it is useful to apply the same function you used to index your binder to your search value.
-In the case of the _word_length_binder_ we created above, we used string_length as key for indexing.
+In the case of the _word_length_binder_ we created above, we used string_length on the word attribute as key for indexing.
 
-This means we can now easily perform a search like "find all the words that have the same length as this other word".
+This means we can now easily perform a search like "find all the words that have the same length as this other entry in the dictionary".
 
 ```gml
-var _other_word = "rat";
-var _result = word_length_binder.search(_other_word, true); // <- Note the second argument
+var _other_entry = { word: "rat",   points: 8 };
+var _result = word_length_binder.search(_other_entry, true); // <- Note the second argument
 ```
 The above produces the same result as
 ```gml
