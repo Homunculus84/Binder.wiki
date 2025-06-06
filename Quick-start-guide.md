@@ -126,7 +126,7 @@ else {
 }
 ```
 
-> **Hint:** Binder also provides some helper functions to merge the results of different searches on the same binder: `binder_results_intersect()` and `binder_results_union()`
+> **Hint:** Binder also provides some helper functions to merge the results of different searches on the same binder: `binder_results_intersection()` and `binder_results_union()`
 
 ## Saving / Loading Binders
 
