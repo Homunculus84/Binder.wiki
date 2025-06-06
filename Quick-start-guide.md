@@ -102,7 +102,7 @@ var _result = word_binder.search(_prefix, false, method({_prefix}, function(_wor
 
 The `find()` method, being limited to a single result, returns undefined (if not found) or the entry directly.
 
-Calling `search()` instead returns always BinderResult struct (even with no results). You can use this struct variables and methods to get your data in different ways.
+Calling `search()` instead always returns a `BinderResult` struct (even with no results). You can use this struct variables and methods to get your data in different ways.
 
 **Getting the found value(s)**
 
