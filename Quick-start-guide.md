@@ -79,7 +79,7 @@ var _result = word_length_binder.search(_other_entry, true); // <- Note the seco
 ```
 The above produces the same result as
 ```gml
-var _result = word_length_binder.search(string_length(_other_word));
+var _result = word_length_binder.search(string_length(_other_entry.word));
 ```
 
 **Advanced applications**
