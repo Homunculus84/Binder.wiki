@@ -136,7 +136,7 @@ It is strongly advised to ship your game with pre-build Binders, or alternativel
 // Create a Binder ()
 binder = new Binder(data, binder_pass_through);
 
-// Synchronously load a Binder index to the file system
+// Synchronously load a Binder index from the file system
 var _success = binder.load("binder.json");
 
 // If failed to load, build & save
