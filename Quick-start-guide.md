@@ -44,12 +44,12 @@ word_length_binder = new Binder(dictionary, function(_entry) { return string_len
 word_length_binder.build_index();
 ```
 
-> **Hint**: You can also pass _true_ as third argument when creating a binder to generate the index directly, instead of calling build_index()
+> **Hint**: You can also pass `true` as third argument when creating a binder to generate the index directly, instead of calling `build_index()`
 
 ## Searching
 
-To perform a binary search on a Binder, you can either use the _find()_ or _search()_  methods.
-The former looks for (and returns) a single value, while the latter looks for multiple values, and returns a BinderResult.
+To perform a binary search on a Binder, you can either use the `find()` or `search()`  methods.
+The former looks for (and returns) a single value, while the latter looks for multiple values, and returns a `BinderResult`.
 
 **Basic lookups**
 
@@ -71,7 +71,7 @@ var _result = word_length_binder.search(5);
 Sometimes it is useful to apply the same function you used to index your binder to your search value.
 
 In the case of the _word_length_binder_ above, we created the index by applying `string_length(_entry.word)`.
-By passing `true` as second argument to the search() (or find()) function, we are telling we want the same logic applied to the search value.
+By passing `true` as second argument to the `search()` (or `find()`) function, we are telling we want the same logic applied to the search value.
 
 This means we can easily perform a search like "find all the entries that have the same word length as this other entry in the dictionary".
 
@@ -96,11 +96,13 @@ var _result = word_binder.search(_prefix, false, method({_prefix}, function(_wor
     return string_copy(_word, 1, string_length(_prefix));
 }));
 ```
-> **Note**: Don't be confused by the method() call, it's just a way to pass _prefix to the function, since game maker doesn't support closures.
+> **Note**: Don't be confused by the `method()` call, it's just a way to pass _prefix to the function, since game maker doesn't support closures.
 
 ## Working with search results
 
-Calling _search()_ on a Binder always returns a BinderResult struct. You can use this struct variables and methods to get your results in different ways.
+The `.find()` method, being limited to a single result, returns undefined (if not found) or the entry directly.
+
+Calling `search()` instead returns always BinderResult struct (even with no results). You can use this struct variables and methods to get your data in different ways.
 
 **Getting the found value(s)**
 
@@ -124,7 +126,7 @@ else {
 }
 ```
 
-> **Hint:** Binder also provides some helper functions to merge the results of different searches on the same binder: _binder_results_intersect()_ and _binder_results_union()_
+> **Hint:** Binder also provides some helper functions to merge the results of different searches on the same binder: `binder_results_intersect()` and `binder_results_union()`
 
 ## Saving / Loading Binders
 
@@ -149,7 +151,7 @@ if(!_success) {
 ```
 > **Note**: _binder_pass_through_ is an helper function that simply returns its own argument. It's equivalent to `function(_v) { return _v; }`
 
-You can also provide your own saving and loading mechanism by using _binder.to_json()_ and _binder.from_json()_ to serialize / deserialize the data.
+You can also provide your own saving and loading mechanism by using `binder.to_json()` and `binder.from_json()` to serialize / deserialize the data.
 
 ## Further reading
 
