@@ -65,7 +65,7 @@ word_binder.build_index();
 
 Performs a binary search for a **single value** on a Binder, returning the value if found, or undefined otherwise.
 
-This function works exactly like [.search()](https://github.com/Homunculus84/Binder/wiki/Function-reference#search), but returns the first matching result directly instead of a BinderResult. Please refer to that function for details.
+This function works exactly like [.search()](https://github.com/Homunculus84/Binder/wiki/Reference#search), but returns the first matching result directly instead of a BinderResult. Please refer to that function for details.
 
 | Argument | Type | Description |
 |----------|------|-------------|
