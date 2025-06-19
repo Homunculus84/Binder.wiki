@@ -94,6 +94,20 @@ else {
 }
 ```
 
+### .from_buffer
+**(buffer)**
+
+Loads the Binder from a pre-built index stored in a buffer (as result of to_buffer()).
+Returns true if successful, false otherwise.
+
+This function will **not** destroy the buffer, just load its contents into the Binder.
+
+| Argument | Type | Description |
+|----------|------|-------------|
+| buffer | Buffer | Buffer containing the binder data |
+
+**Returns:** Boolean
+
 ### .from_json
 **(json_string)**
 
@@ -173,18 +187,47 @@ Gets the reference at position _pos_ in the Binder index, and returns its raw (u
 var _entry = word_binder.get_val_raw(0);
 ```
 
+### .is_built()
+
+Returns whether the index is built (true) or not (false)
+
+**Returns:** Boolean
+
+### .load
+**(filename)**
+
+Synchronously load Binder index in the specified file (as saved from save()).
+
+Please consider that on console platforms synchronous saving and loading should not be used. Instead, you should provide your own async load by using the result of to_json() and from_json() or to_buffer() and from_buffer().
+
+Returns whether the loading was successful.
+
+| Argument | Type | Description |
+|----------|------|-------------|
+| filename | String | Name and path of the file to load from, incl. extension |
+
+**Returns:** Boolean
+
+**Example:**
+
+```gml
+// Creates a new Binder (without building it), and loads the index from file
+word_binder = new Binder(dictionary, function(_entry) { return _entry.word; }, false);
+word_binder.load("words_binder.json");
+```
+
 ### .save
 **(filename)**
 
 Synchronously save a Binder index in the specified file.
 
-Please consider that on console platforms synchronous saving and loading should not be used. Instead, you should provide your own async load by using the result of to_json() and from_json().
+Please consider that on console platforms synchronous saving and loading should not be used. Instead, you should provide your own async load by using the result of to_json() and from_json() or to_buffer() and from_buffer().
 
 | Argument | Type | Description |
 |----------|------|-------------|
 | filename | String | Name and path of the file to save to, incl. extension |
 
-**Returns:** Boolean
+**Returns:** N/A
 
 **Example:**
 
@@ -238,6 +281,12 @@ var _result3 = fruits_alpha.search("Pe", true, function(_fruit) {
     return string_copy(_fruit, 1, 2);
 });
 ```
+
+### .to_buffer
+
+Returns a new buffer with a binary representation of a Binder. Can be loaded afterwards in an existing binder using from_buffer().
+
+**Returns:** Buffer
 
 ### .to_json
 **([pretty])**
