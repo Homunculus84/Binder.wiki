@@ -187,7 +187,7 @@ Gets the reference at position _pos_ in the Binder index, and returns its raw (u
 var _entry = word_binder.get_val_raw(0);
 ```
 
-### .is_built()
+### .is_built
 
 Returns whether the index is built (true) or not (false)
 
